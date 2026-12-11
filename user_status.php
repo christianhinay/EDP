@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__.'/auth.php';require_admin();if($_SERVER['REQUEST_METHOD']!=='POST'){header('Location:admin.php');exit;}verify_csrf();$id=(int)($_POST['user_id']??0);if($id>0 && $id!==(int)$_SESSION['user_id']){$s=$pdo->prepare("UPDATE users SET status=IF(status='active','inactive','active') WHERE id=?");$s->execute([$id]);log_activity('USER_STATUS','Changed user status for user #'.$id);}header('Location:admin.php');exit;
